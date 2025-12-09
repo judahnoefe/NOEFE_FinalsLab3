@@ -1,0 +1,33 @@
+<div class="page-container">
+    <h1>{{ title() }}</h1>
+
+    <div class="record-item">
+        <input type="text" [value]="centerName()"
+            (input)="centerName = $any($event.target).value" placeholder="Center Name">
+        <input type="text" [value]="barangay()"
+            (input)="barangay.set($any($event.target).value)" placeholder="Barangay">
+        <input type="number" [value]="capacity()"
+            (input)="capacity.set($any($event.target).valueAsNumber)" placeholder="Capacity">
+        <input type="number" [value]="currentPopulation()" 
+            (input)="currentPopulation.set($any($event.target).valueAsNumber)" placeholder="Current Population">
+        <input type="text" [value]="status()"   
+            (input)="status.set($any($event.target).value)" placeholder="Status">
+        <button (click)="addCenter()">Add Center</button>
+    </div>
+
+    <div *ngFor="let center of centers" class="record-item">
+        <input type="text" [value]="center.centerName"
+            (input)="center.centerName = $any($event.target).value">
+        <input [value]="center.barangay"
+            (input)="center.barangay = $any($event.target).value">
+        <input [value]="center.capacity"
+            (input)="center.capacity = $any($event.target).valueAsNumber">
+        <input [value]="center.currentPopulation"   
+            (input)="center.currentPopulation = $any($event.target).valueAsNumber">
+        <input [value]="center.status"
+            (input)="center.status = $any($event.target).value">
+        <button (click)="updateCenter(center.id, center.centerName, center.barangay,
+        center.capacity, center.currentPopulation, center.status)">Update</button>
+        <button (click)="deleteCenter(center.id)">Delete</button>
+    </div>
+</div>

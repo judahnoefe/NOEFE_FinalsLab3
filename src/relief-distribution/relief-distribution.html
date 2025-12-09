@@ -1,0 +1,33 @@
+<div class="page-container">
+    <h1>{{ title() }}</h1>
+
+    <div class="record-item">
+        <input type="date" [value]="date"
+            (input)="date = $any($event.target).value">
+        <input type="text" [value]="barangay()"
+            (input)="barangay.set($any($event.target).value)" placeholder="Barangay">
+        <input type="number" [value]="numberOfFamilies()"
+            (input)="numberOfFamilies.set($any($event.target).valueAsNumber)" placeholder="Number of Families">
+        <input type="text" [value]="reliefItems()"
+            (input)="reliefItems.set($any($event.target).value)" placeholder="Relief Items">
+        <input type="text" [value]="distributedBy()"
+            (input)="distributedBy.set($any($event.target).value)" placeholder="Distributed By">
+        <button (click)="addRelief()">Add Relief Item</button>
+    </div>
+
+    <div *ngFor="let relief of reliefs" class="record-item">
+        <input type="date" [value]="relief.date"
+            (input)="relief.date = $any($event.target).value">
+        <input [value]="relief.barangay"
+            (input)="relief.barangay = $any($event.target).value">
+        <input [value]="relief.numberOfFamilies"
+            (input)="relief.numberOfFamilies = $any($event.target).valueAsNumber">
+        <input [value]="relief.reliefItems"
+            (input)="relief.reliefItems = $any($event.target).value">
+        <input [value]="relief.distributedBy"
+            (input)="relief.distributedBy = $any($event.target).value">
+        <button (click)="updateRelief(relief.id, relief.date, relief.barangay, 
+        relief.numberOfFamilies, relief.reliefItems, relief.distributedBy)">Update</button>
+        <button (click)="deleteRelief(relief.id)">Delete</button>
+    </div>
+</div>

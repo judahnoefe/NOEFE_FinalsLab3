@@ -1,0 +1,33 @@
+<div class="page-container">
+    <h1>{{ title() }}</h1>
+
+    <div class="record-item">
+        <input type="date" [value]="date"
+            (input)="date = $any($event.target).value">
+        <input type="text" [value]="location()"
+            (input)="location.set($any($event.target).value)" placeholder="Location">
+        <input type="text" [value]="incidentType()"
+            (input)="incidentType.set($any($event.target).value)" placeholder="Incident Type">
+        <input type="text" [value]="damageLevel()"
+            (input)="damageLevel.set($any($event.target).value)" placeholder="Damage Level">
+        <input type="text" [value]="remarks()"
+            (input)="remarks.set($any($event.target).value)" placeholder="Remarks">
+        <button (click)="addIncident()">Add Incident</button>
+    </div>
+
+    <div *ngFor="let incident of incidents" class="record-item">
+        <input type="date" [value]="incident.date"
+            (input)="incident.date = $any($event.target).value">
+        <input [value]="incident.location"
+            (input)="incident.location = $any($event.target).value">
+        <input [value]="incident.incidentType"
+            (input)="incident.incidentType = $any($event.target).value">
+        <input [value]="incident.damageLevel"
+            (input)="incident.damageLevel = $any($event.target).value">
+        <input [value]="incident.remarks"
+            (input)="incident.remarks = $any($event.target).value">
+        <button (click)="updateIncident(incident.id, incident.date, incident.location,
+        incident.incidentType, incident.damageLevel, incident.remarks)">Update</button>
+        <button (click)="deleteIncident(incident.id)">Delete</button>
+    </div>
+</div>
